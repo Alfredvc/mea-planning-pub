@@ -1,0 +1,7 @@
+{
+  "name": "meal-planning",
+  "description": "Phased workflow skill for household meal planning: profile-driven targets, recipe sourcing with cited macros, shopping-list assembly. Region-neutral.",
+  "skills": [
+    "skills/meal-planning"
+  ]
+}

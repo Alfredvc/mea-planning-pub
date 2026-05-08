@@ -1,0 +1,33 @@
+# Active meal plan. Overwritten each planning session.
+# Schema: see SKILL.md "Plan schema" section. Validated by scripts/validate.ts.
+#
+# targets: per-person daily targets, keyed by person label from profile.md
+# period: inclusive date range
+# days[]:
+#   date: YYYY-MM-DD
+#   meals: keyed by slot name from profile.md. Each value is one of:
+#     - { slug: "<recipe-slug>" }                    # references recipes/<slug>.yaml
+#     - { description, components: [...] }            # shared inline meal
+#     - { description, per_person: { <label>: { kcal, protein_g, components: [...] } } }
+#     - null                                          # slot skipped this day
+
+targets:
+  alice:
+    kcal: 2000
+    protein_g: 120
+
+period:
+  start: "2026-01-01"
+  end: "2026-01-07"
+
+days:
+  - date: "2026-01-01"
+    meals:
+      breakfast: null
+      lunch:
+        slug: example-recipe
+      dinner:
+        slug: example-recipe
+
+shopping:
+  file: shopping_lists/2026-01-01.md
