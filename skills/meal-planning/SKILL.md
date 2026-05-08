@@ -122,7 +122,13 @@ can also run from the skill folder directly via `tsx`).
 ### `lookup-macros.ts` — fill recipe macros from OpenFoodFacts
 
 Calls the `openfoodfacts` CLI (hard requirement — the skill is gated on it
-via `requires.bins`). For each ingredient that has a `gtin` but missing
+via `requires.bins`). Install via:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alfredvc/openfoodfacts-cli/main/scripts/install.sh | bash
+# or build from source
+cargo install --git https://github.com/alfredvc/openfoodfacts-cli
+``` For each ingredient that has a `gtin` but missing
 `kcal`/`protein_g`: only fills a value when (a) OFF returns non-zero
 nutriments, (b) `amount` contains exactly one gram figure (e.g. `"120g"`,
 `"1 tbsp (14g)"`), and (c) the OFF product name loosely matches the
